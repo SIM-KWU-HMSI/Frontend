@@ -261,6 +261,33 @@
         </div>
     </footer>
 
+    <!-- Admin -->
+@if(session('user_role') === 'admin')
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-speedometer2 me-1"></i>Admin
+        </a>
+        <ul class="dropdown-menu">
+            <li>
+                <a class="dropdown-item" href="/admin/products">
+                    <i class="bi bi-box-seam me-2"></i>Manajemen Produk
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" href="/admin/expenses">
+                    <i class="bi bi-cash-stack me-2"></i>Biaya Produksi
+                </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <a class="dropdown-item" href="/admin/dashboard">
+                    <i class="bi bi-graph-up me-2"></i>Dashboard
+                </a>
+            </li>
+        </ul>
+    </li>
+@endif
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

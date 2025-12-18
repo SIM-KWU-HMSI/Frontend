@@ -36,3 +36,35 @@ Route::get('/admin/dashboard', function () {
 Route::get('/catalog', function () {
     return 'Halaman Katalog Produk - Coming Soon';
 });
+
+// Admin Routes
+Route::middleware(['auth.session'])->group(function () {
+    // Admin pages
+    Route::get('/admin/products', function () {
+        return view('admin.products.index');
+    })->name('admin.products');
+
+    Route::get('/admin/expenses', function () {
+        return view('admin.expenses.index');
+    })->name('admin.expenses');
+
+    // User pages
+    Route::get('/catalog', function () {
+        return view('user.catalog.index');
+    })->name('catalog');
+
+    Route::get('/cart', function () {
+        return view('user.cart.index');
+    })->name('cart');
+
+    Route::get('/dashboard', function () {
+        return view('dashboard.user');
+    })->name('dashboard');
+
+    Route::get('/admin/dashboard', function () {
+        if (session('user_role') !== 'admin') {
+            return redirect('/dashboard');
+        }
+        return view('dashboard.admin');
+    })->name('admin.dashboard');
+});
